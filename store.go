@@ -54,7 +54,11 @@ func (s *MemoryStore) Flag(ctx context.Context, key string) (Flag, error) {
 	if !exists {
 		return Flag{}, ErrFlagNotFound
 	}
-	return flag, nil
+	// Return a deep clone so callers (e.g. the preview tool, which adjusts
+	// traffic weights on the returned result) cannot mutate the stored flag,
+	// its variations, or its audience references. Mirrors Segment(), which
+	// already clones.
+	return flag.Clone(), nil
 }
 
 func (s *MemoryStore) Segment(ctx context.Context, key string) (Segment, error) {
