@@ -23,9 +23,6 @@ func NewMemoryStore() *MemoryStore {
 
 func (s *MemoryStore) PutFlag(flag Flag) error {
 	if err := ValidateFlag(flag); err != nil {
-		s.mu.Lock()
-		s.flags[flag.Key] = flag.Clone()
-		s.mu.Unlock()
 		return err
 	}
 	s.mu.Lock()
