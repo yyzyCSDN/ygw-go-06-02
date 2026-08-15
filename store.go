@@ -54,7 +54,7 @@ func (s *MemoryStore) Flag(ctx context.Context, key string) (Flag, error) {
 	if !exists {
 		return Flag{}, ErrFlagNotFound
 	}
-	return flag, nil
+	return flag.Clone(), nil
 }
 
 func (s *MemoryStore) Segment(ctx context.Context, key string) (Segment, error) {
