@@ -68,7 +68,7 @@ func (e *Evaluator) matchesAudience(ctx context.Context, flag Flag, user User) (
 		return true, nil
 	}
 	for _, key := range flag.SegmentKeys {
-		segment, err := e.store.Segment(context.Background(), key)
+		segment, err := e.store.Segment(ctx, key)
 		if err != nil {
 			return false, fmt.Errorf("load segment %q: %w", key, err)
 		}
