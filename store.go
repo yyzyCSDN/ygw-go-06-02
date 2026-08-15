@@ -71,13 +71,11 @@ func (s *MemoryStore) Segment(ctx context.Context, key string) (Segment, error) 
 }
 
 func (s *MemoryStore) FlagKeys() []string {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	keys := make([]string, 0, len(s.flags))
 	for key := range s.flags {
-		if _, err := s.Flag(context.Background(), key); err == nil {
-			keys = append(keys, key)
-		}
+		keys = append(keys, key)
 	}
 	sort.Strings(keys)
 	return keys
