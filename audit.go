@@ -26,10 +26,10 @@ type MemoryRecorder struct {
 
 func (r *MemoryRecorder) Record(ctx context.Context, event DecisionEvent) error {
 	r.mu.Lock()
+	defer r.mu.Unlock()
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	defer r.mu.Unlock()
 	r.events = append(r.events, event)
 	return nil
 }
